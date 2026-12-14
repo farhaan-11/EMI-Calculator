@@ -1,0 +1,107 @@
+.inputs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin: 0 32px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  .inputs {
+    grid-template-columns: 1fr;
+    margin: 0 16px;
+    padding: 20px;
+  }
+}
+
+.field__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.field__box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--code-bg);
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.field__box:focus-within {
+  border-color: var(--accent);
+  background: var(--bg);
+  box-shadow: 0 0 0 4px var(--accent-bg);
+}
+
+.field__box--error,
+.field__box--error:focus-within {
+  border-color: #e5484d;
+  box-shadow: 0 0 0 4px rgba(229, 72, 77, 0.12);
+}
+
+.field__box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-h);
+  font: 600 18px var(--sans);
+}
+
+.field__box input::placeholder {
+  color: var(--text);
+  opacity: 0.6;
+  font-weight: 400;
+}
+
+/* Hide the up/down arrows in number boxes */
+.field__box input::-webkit-inner-spin-button,
+.field__box input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.field__box input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.field__affix {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.field__select {
+  height: 28px;
+  padding-left: 12px;
+  border: none;
+  border-left: 1px solid var(--border);
+  outline: none;
+  background: transparent;
+  color: var(--text-h);
+  font: 500 15px var(--sans);
+  cursor: pointer;
+}
+
+.field__hint,
+.field__error {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.field__error {
+  color: #e5484d;
+}
