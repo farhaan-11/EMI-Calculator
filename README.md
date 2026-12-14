@@ -66,6 +66,23 @@ Total interest = Total payable − P
 - **An invalid input sends `null` to the parent.** That is how the result
   section knows when to hide the EMI.
 
+## Performance
+
+I checked the re-renders and chose not to add `React.memo` or `useMemo`.
+
+- When you type in one input, all three inputs and the result re-render.
+  Each one is very small, so this takes almost no time.
+- `React.memo` would stop the other inputs from re-rendering, but React would
+  then compare props on every render. For components this small, that costs
+  about the same as just re-rendering.
+- The EMI math is one `Math.pow` and a few multiplications.
+  `useMemo` would not make it faster.
+- I don't keep the EMI in state with `useEffect`. That would cause an extra
+  render every time an input changes.
+
+If the app grows, I would measure first with the React DevTools Profiler
+and only then add memoization where it actually helps.
+
 ## Project structure
 
 ```
