@@ -1,6 +1,6 @@
 .inputs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
   align-items: start;
   margin: 0 32px;
@@ -11,9 +11,9 @@
   text-align: left;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .inputs {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     margin: 0 16px;
     padding: 20px;
   }

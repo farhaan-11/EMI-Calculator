@@ -10,7 +10,7 @@
 
 .result__tiles {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -41,6 +41,7 @@
   font-weight: 700;
   letter-spacing: -0.5px;
   color: var(--text-h);
+  overflow-wrap: anywhere;
 }
 
 .tile--main .tile__value {
@@ -89,12 +90,21 @@
   background: #f5a524;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .result {
     margin: 20px 16px 40px;
   }
 
   .result__tiles {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .tile {
+    padding: 20px;
+  }
+
+  .tile__value {
+    font-size: 26px;
   }
 }
