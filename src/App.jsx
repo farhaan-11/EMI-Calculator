@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import InputBox from "./components/Input";
 import TenureInput from "./components/TenureInput";
+import EmiResult from "./components/EmiResult";
 
 
 function App() {
@@ -38,6 +39,8 @@ function App() {
 
         <TenureInput value={tenure} onChange={setTenure} />
       </div>
+
+      <EmiResult loanAmount={loanAmount} rate={intrestRate} months={tenure} />
     </>
   )
 }
