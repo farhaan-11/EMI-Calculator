@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import "./App.css";
 import InputBox from "./components/Input";
 import TenureInput from "./components/TenureInput";
 import EmiResult from "./components/EmiResult";
@@ -11,8 +12,13 @@ function App() {
 
   return (
     <>
-      
-      <h1>emi calc</h1>
+      <header className="header">
+        <span className="header__badge">Loan Planner</span>
+        <h1 className="header__title">
+          <span>EMI</span> Calculator
+        </h1>
+        <p className="header__sub">Know your monthly payment and total interest before you borrow.</p>
+      </header>
 
       <div className="inputs">
         <InputBox
