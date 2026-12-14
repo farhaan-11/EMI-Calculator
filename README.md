@@ -4,6 +4,8 @@ A small loan EMI calculator I built with React and Vite.
 You enter the loan amount, interest rate and tenure, and it shows your
 monthly EMI, total interest and total amount payable.
 
+**Live demo:** https://emi-calculator-woad.vercel.app/
+
 ## How to run
 
 ```bash
