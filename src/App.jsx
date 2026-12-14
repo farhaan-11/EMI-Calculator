@@ -6,9 +6,10 @@ import EmiResult from "./components/EmiResult";
 
 
 function App() {
-  const [loanAmount, setLoanAmount] = useState(0)
-  const [intrestRate, setIntrestRate] = useState(0)
-  const [tenure, setTenure] = useState(12) // always in MONTHS (3 – 120)
+  // Each value is null until its input is valid
+  const [loanAmount, setLoanAmount] = useState(null)
+  const [interestRate, setInterestRate] = useState(null)
+  const [tenure, setTenure] = useState(12) // in months
 
   return (
     <>
@@ -23,10 +24,9 @@ function App() {
       <div className="inputs">
         <InputBox
           label="Loan Amount"
-          value={loanAmount}
           onChange={setLoanAmount}
-          min={0}
-          max={1000000}
+          min={10000}
+          max={100000000}
           step={10000}
           prefix="₹"
           placeholder="5,00,000"
@@ -34,8 +34,7 @@ function App() {
 
         <InputBox
           label="Interest Rate"
-          value={intrestRate}
-          onChange={setIntrestRate}
+          onChange={setInterestRate}
           min={0}
           max={30}
           step={0.1}
@@ -46,7 +45,7 @@ function App() {
         <TenureInput value={tenure} onChange={setTenure} />
       </div>
 
-      <EmiResult loanAmount={loanAmount} rate={intrestRate} months={tenure} />
+      <EmiResult loanAmount={loanAmount} rate={interestRate} months={tenure} />
     </>
   )
 }

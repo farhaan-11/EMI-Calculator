@@ -11,8 +11,8 @@ function getEmi(loan, rate, months) {
 }
 
 function EmiResult({ loanAmount, rate, months }) {
-  if (!loanAmount) {
-    return <p className="result__empty">Enter a loan amount to see your EMI</p>;
+  if (loanAmount === null || rate === null || months === null) {
+    return <p className="result__empty">Fill all three fields correctly to see your EMI</p>;
   }
 
   const emi = getEmi(loanAmount, rate, months);
